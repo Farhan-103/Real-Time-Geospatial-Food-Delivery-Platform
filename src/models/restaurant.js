@@ -30,7 +30,32 @@ const restaurantSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    cuisine: [String],
+    avgDeliveryTime: {
+      type: Number,
+      default: 30,
+    },
+    popularityScore: {
+      type: Number,
+      default: 0,
+    },
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point"
+      },
+      coordinates: {
+        type: [Number],
+        default: [0,0]
+      }
+    }
   },
   { timestamps: true },
 );
+
+restaurantSchema.index({ name: "text", cuisine: "text" });
+restaurantSchema.index({ city: 1, isApproved: 1, rating: -1 });
+restaurantSchema.index({ location: "2dsphere" });
+
 module.exports = mongoose.model("Restaurant", restaurantSchema);

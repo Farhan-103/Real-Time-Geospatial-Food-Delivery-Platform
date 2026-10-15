@@ -13,6 +13,7 @@ app.use("/api/menu", require("./routes/menuRoute"));
 app.use("/api/cart", require("./routes/cartRoutes"));
 app.use("/api/orders", require("./routes/orderRoutes"));
 app.use("/api/admin", require("./routes/AdminRoutes"));
+app.use("/api/delivery", require("./routes/deliveryRoutes"));
 
 app.get("/", (req, res) => {
   res.status(200).json({ success: true, message: "Welcome to Swiggy API" });

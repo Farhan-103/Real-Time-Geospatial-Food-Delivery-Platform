@@ -17,10 +17,10 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["user", "admin", "restaurant"],
+      enum: ["user", "admin", "restaurant", "delivery"],
       default: "user",
     },
-    isblocked: {
+    isBlocked: {
       type: Boolean,
       default: false,
     },

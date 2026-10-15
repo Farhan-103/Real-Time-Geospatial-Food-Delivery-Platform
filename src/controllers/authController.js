@@ -5,6 +5,10 @@ const jwt = require("jsonwebtoken");
 exports.register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
+    let finalRole = "user";
+    if (role === "restaurant") {
+      finalRole = "restaurant";
+    }
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res
@@ -16,7 +20,7 @@ exports.register = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role,
+      role: finalRole,
     });
     return res
       .status(201)
@@ -35,7 +39,7 @@ exports.login = async (req, res) => {
         .status(400)
         .json({ success: false, message: "User not found" });
     }
-    if (user.isblocked) {
+    if (user.isBlocked) {
       return res
         .status(403)
         .json({ success: false, message: "User is blocked" });
@@ -46,12 +50,24 @@ exports.login = async (req, res) => {
         .status(400)
         .json({ success: false, message: "Invalid credentials" });
     }
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { id: user._id, role: user.role, name: user.name }, 
+      process.env.JWT_SECRET, 
+      { expiresIn: "1d" }
+    );
     return res
       .status(201)
-      .json({ success: true, message: "User logged in successfully", token });
+      .json({ 
+        success: true, 
+        message: "User logged in successfully", 
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          role: user.role,
+          email: user.email
+        }
+      });
   } catch (error) {
     return res.status(500).json({ success: false, message: "Server error" });
   }

@@ -129,6 +129,15 @@ exports.updateCartItem = async (req, res) => {
       item.quantity = quantity;
     }
 
+    if (cart.items.length === 0) {
+      await Cart.findOneAndDelete({ user: req.user._id });
+      return res.status(200).json({
+        success: true,
+        message: "Cart is empty and deleted",
+        data: null,
+      });
+    }
+
     // Recalculate total
     cart.totalAmount = cart.items.reduce((total, item) => {
       return total + item.menuItem.price * item.quantity;
@@ -163,6 +172,15 @@ exports.removeCartItem = async (req, res) => {
     cart.items = cart.items.filter(
       (item) => item._id.toString() !== req.params.itemId,
     );
+
+    if (cart.items.length === 0) {
+      await Cart.findOneAndDelete({ user: req.user._id });
+      return res.status(200).json({
+        success: true,
+        message: "Cart is empty and deleted",
+        data: null,
+      });
+    }
 
     cart.totalAmount = cart.items.reduce((total, item) => {
       return total + item.menuItem.price * item.quantity;

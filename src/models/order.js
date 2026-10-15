@@ -48,8 +48,48 @@ const orderSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    deliveryFee: {
+      type: Number,
+      default: 0,
+    },
+    surgeMultiplierApplied: {
+      type: Number,
+      default: 1,
+    },
+    deliveryPartner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DeliveryPartner",
+      default: null
+    },
+    declinedBy: [{
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DeliveryPartner"
+    }],
+    riskScore: {
+      type: Number,
+      default: 0
+    },
+    fraudFlagged: {
+      type: Boolean,
+      default: false
+    },
+    cancelledBy: {
+      type: String,
+      enum: ['user', 'admin', 'restaurant', null],
+      default: null
+    },
+    statusHistory: [{
+      status: String,
+      timestamp: {
+        type: Date,
+        default: Date.now
+      }
+    }]
   },
   { timestamps: true },
 );
+
+orderSchema.index({ user: 1, createdAt: -1 });
+orderSchema.index({ riskScore: -1, fraudFlagged: 1 });
 
 module.exports = mongoose.model("Order", orderSchema);

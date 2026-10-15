@@ -5,11 +5,17 @@ const {
   getMyRestaurant,
   updateRestaurant,
   getAllRestaurants,
+  searchRestaurants,
+  getRecommendations,
+  getRestaurantById,
 } = require("../controllers/restaurantController");
 const { protect } = require("../middleware/authMiddleware");
 
+router.get("/recommendations/:userId", protect, getRecommendations);
+router.get("/search", searchRestaurants);
 router.post("/", protect, createRestaurant);
 router.get("/my", protect, getMyRestaurant);
+router.get("/:id", getRestaurantById);
 router.put("/:id", protect, updateRestaurant);
 router.get("/", getAllRestaurants);
 
