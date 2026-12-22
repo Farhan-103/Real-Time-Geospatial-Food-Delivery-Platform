@@ -1,0 +1,8 @@
+# Keep local settings, installed packages and generated bundles out of source.
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+*.log

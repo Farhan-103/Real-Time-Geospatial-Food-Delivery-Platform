@@ -1,0 +1,151 @@
+<!-- Local student guide for the four Food Delivery roles. No application data is read. -->
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Food Delivery | Practice guide</title>
+<style>
+/* Keep the checklist readable on phones and printed pages. */
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173d36;font:16px/1.55 system-ui,sans-serif}main,header,nav{max-width:960px;margin:auto;padding:24px}header{padding-top:48px}h1{font-size:clamp(32px,6vw,58px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}h2{font-size:28px;line-height:1.2;margin:6px 0}small{font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#994027}a{color:#08634e;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:10px 22px;padding-block:4px}aside{position:sticky;top:0;z-index:2;background:#123f37;color:white;padding:12px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}progress,input{accent-color:#1a936c}button{background:#fcf7e9;color:#123f37;border:0;padding:9px 14px;border-radius:9px;font-weight:bold;cursor:pointer}section{scroll-margin-top:120px;margin:26px 0 56px}article{background:white;padding:18px 22px;margin:10px 0;border:1px solid #dce2d9;border-radius:14px;break-inside:avoid}label{display:flex;align-items:center;cursor:pointer;gap:10px;flex-wrap:wrap}input{width:21px;height:21px;margin:0;flex-shrink:0}article p{margin:8px 0 0 31px;color:#334e48;overflow-wrap:anywhere}b{color:#8a391d;background:#fff0dc;border-radius:6px;font-size:13px;padding:2px 7px}article:has(:checked){background:#e3f4e9;border-color:#92c5a5}pre{padding:14px;background:#143731;color:#f4fff7;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px} @media(max-width:600px){main,header,nav{padding:14px}article{padding:14px}article p{margin-left:0}progress{display:none}} @media print{aside,nav{display:none}body,pre,article{background:white!important;color:black;font-size:10pt}main,header{padding:0}h1{font-size:24pt}section{margin:18px 0}article{padding:8px}h2{break-after:avoid}}
+</style>
+<header id="top"><small>Food Delivery &nbsp; / &nbsp; Local practice guide</small><h1>From sign-in to five stars</h1><p>Start with sections 1–4 for a complete delivery. Use 5–6 for extra practice. Section 7 needs internet and section 8 includes troubleshooting and tests.</p>
+<p><a href="http://localhost:5173/login" target="_blank" rel="noopener">Open a fresh app tab ↗</a> &nbsp; · &nbsp; <a href="http://localhost:5000/api/health" target="_blank" rel="noopener">Check API health ↗</a></p></header>
+<aside><output aria-live="polite"></output><progress aria-label="Checklist completion"></progress><button id="print">Print / PDF</button><button id="reset">Reset checks</button></aside>
+<nav><a href="#part1">1 · Start here</a>
+<a href="#part2">2 · Customer + Admin + Owner</a>
+<a href="#part3">3 · Customer</a>
+<a href="#part4">4 · All roles</a>
+<a href="#part5">5 · Practice orders</a>
+<a href="#part6">6 · Feature checks</a>
+<a href="#part7">7 · Live location</a>
+<a href="#part8">8 · Help + tests</a></nav><main>
+<section id="part1"><small>01 &nbsp; Start here</small><h2>Set up a private practice database</h2><p>Choose a public landmark near restaurants. Discovery needs internet. Use a separate demo database. The admin cleanup buttons affect every area in that database.</p>
+<article><label><input type="checkbox"><b>Setup</b><strong>1. Check the basics</strong></label><p>Use PowerShell, Node.js 24 with npm, and MongoDB running locally or your own Atlas connection. The login page alone only proves the frontend is running. Keep this guide open separately. Tick each check after you see the expected result. Use Print to keep a record.</p></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>2. Prepare the backend</strong></label><p>Open terminal A. Install once on a new machine. Skip npm ci if dependencies are already installed. Never reinstall over a running process.</p><pre>Set-Location "$HOME\Desktop\Project\server"
+node -v
+npm -v
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env</pre></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>3. Save the server settings</strong></label><p>Set MONGO_URI to mongodb://127.0.0.1:27017 if local MongoDB is running, or enter your Atlas URI privately. Set MONGO_DB_NAME to fooddelivery_practice for a fresh run. Replace YOUR_EMAIL_HERE in NOMINATIM_USER_AGENT with your contact email. Keep the surrounding text. Leave a new JWT_SECRET blank. Keep port 5000 and CLIENT_ORIGIN=http://localhost:5173. Save and close. Never paste these settings into chat or screenshots.</p></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>4. Create demo accounts</strong></label><p>Run these commands in terminal A. Keep the server running. Restaurants will be discovered from the customer dashboard.</p><pre>npm run gen:secret
+npm run sync:indexes
+npm run seed
+npm run dev</pre></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>5. Start the website</strong></label><p>Use terminal B. If the app is already running on 5173 with the default client settings, leave it running and skip this step. Otherwise install once, keep the example URLs, and start Vite. Never put secrets in client settings.</p><pre>Set-Location "$HOME\Desktop\Project\client"
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+npm run dev</pre></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>6. Verify both halves</strong></label><p>From a third terminal run the health check. Expect a successful response with a time. Open Sign in from the link above. Use localhost consistently. Restaurant discovery, map tiles and address lookup use the internet.</p><pre>Invoke-RestMethod 'http://localhost:5000/api/health'</pre></article>
+<article><label><input type="checkbox"><b>Setup</b><strong>7. Arrange four independent tabs</strong></label><p>Use Ctrl+T four times and enter http://localhost:5173/login in each. Avoid duplicating a signed-in tab. A = Admin, B = Owner, C = Customer, D = Delivery. Each tab has its own session. Open server/.seed-credentials.txt privately in an editor for A and D. B uses a claim and C uses registration. Keep passwords out of your notes.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part2"><small>02 &nbsp; Admin + Owner</small><h2>Claim and activate Demo Kitchen</h2><p>Do this once per new restaurant. If your practice shop is already ACTIVE, sign in with your existing owner account and continue to the customer section.</p>
+<article><label><input type="checkbox"><b>Customer</b><strong>8. C · Register and discover restaurants</strong></label><p>Choose Create an account. Enter a name, unused email and private password with at least eight characters including a letter and digit. On Home allow GPS, or search for a public landmark and select a result. Wait for Area checked. Leave Home open. A → Restaurants → UNCLAIMED → Apply filters. Choose two nearby discovered names to use wherever this guide says Demo Kitchen and Demo [Cafe].</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>9. B · Submit the public claim</strong></label><p>From Sign in choose Claim your restaurant. Enter Demo Kitchen → Search restaurants → click Demo Kitchen. Use Owner name “Asha Demo”, Owner email asha@example.test, a fictional phone number such as 9000000000 and an optional note. Choose Submit claim. Expect a pending approval message. Use an unused email, distinct from your customer.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>10. A · Approve once</strong></label><p>Open Claims, check the restaurant and owner, then Approve. In Owner account created choose Copy. Leave the dialog open while B uses the temporary password. It is shown only once. Close afterward. Restaurants should now show APPROVED. The customer cannot order yet.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>11. B · Change the temporary password</strong></label><p>Return to Sign in. Use the claim email and the temporary password. Set your password opens before the owner tools. Fill the current password, choose a new private password with letters and digits, confirm it and choose Save password. Expect Orders. Store it privately and clear the clipboard.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>12. B · Fill the profile</strong></label><p>Profile → check the Go Live checklist. It should be incomplete. Enter a description, Cuisines “indian, cafe”, Price for two 300 and Delivery time (minutes) 25 → Save profile. The imported location stays fixed. Go Live still needs an available dish.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>13. B · Build the menu</strong></label><p>Menu → Add sample menu once. Then fill New dish with Dish name “Practice Bowl”, Category “Lunch”, Price 120, a description, Vegetarian and Available → Add dish. Verify the row. Use Edit → Save changes to test an edit. Add a separate disposable dish and Delete it with confirmation. Keep Practice Bowl available.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>14. B · Publish</strong></label><p>Profile → check every requirement → Go Live. Expect ACTIVE and an open restaurant. Leave Orders → All on the first page for live arrivals. In A, reopen Restaurants, clear the previous status filter and verify ACTIVE.</p></article>
+<article><label><input type="checkbox"><b>Delivery</b><strong>15. D · Get ready</strong></label><p>Sign in using the seeded delivery entry. Expect Delivery console with Offers and Active deliveries. One shared account acts for every simulated delivery agent. D1, D2 and similar codes identify agents, each with its own availability. You never register an account for each code.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part3"><small>03 &nbsp; Customer</small><h2>Find food and place the first order</h2><p>Keep the original delivery point for this test.</p>
+<article><label><input type="checkbox"><b>Customer</b><strong>16. C · Check the live update</strong></label><p>Look for the restaurant on the customer map after the owner goes live. The dashboard should receive a live update.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>17. C · Verify the saved address</strong></label><p>Keep your delivery address in the same area as the restaurant. If necessary choose Remove saved address and search for the same landmark again.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>18. C · Read the map</strong></label><p>U marks you, R an open restaurant, D a free agent, a ring a pending offer and AD an assigned agent. U and R can overlap at the demo center. The map is for viewing. Use Search to open a restaurant. Check Live activity and Recommended near you. Refresh agents should reposition only free agents. Allow two seconds between refreshes.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>19. C · Find the restaurant</strong></label><p>Search → enter Demo Kitchen → Search. Check the price for two, time and distance. Open the result. Look for grouped menu items, the vegetarian indicator on your bowl and Latest reviews. An unrated shop can have no reviews.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>20. C · Check the calculation</strong></label><p>Practice Bowl → Add to cart → View cart → +. Two bowls at ₹120 should total ₹240. Use − to return to one and + to restore two. Reload this tab once. The same customer should still have the cart. Check Deliver to and enter “Front desk” in Delivery note.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>21. C · Place order</strong></label><p>Make sure B and D are ready. Click Place order once. Expect the server total, Order tracking and Waiting for the restaurant. Note the short order number to match all tabs. The cart clears. There is no card payment step. Leave tracking open.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part4"><small>04 &nbsp; All roles</small><h2>Finish the delivery together</h2><p>Order status describes the food. Assignment describes the courier. The owner and the courier each have their own Accept button. Follow this sequence once before trying a failure case.</p>
+<article><label><input type="checkbox"><b>Owner</b><strong>22. B · Accept the food order</strong></label><p>Orders → All or PLACED. Find the matching short number, two bowls and total. Check that the kitchen sees the customer name without the private delivery address. Choose Accept within five minutes. C should see ACCEPTED and assignment should begin.</p></article>
+<article><label><input type="checkbox"><b>Delivery</b><strong>23. D · Accept the courier offer</strong></label><p>Offers → check Acting as, order number, restaurant, distance, item count, total and countdown. Accept within 60 seconds. The offer moves to Active deliveries with the delivery address and Front desk note. The customer should see the assigned agent. Pickup must wait for READY.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>24. A · Cross-check</strong></label><p>Orders → filter by ACCEPTED → Apply filters. Match the order and assignment. Map → Live assignments should show the activity. In C, watch tracking without refreshing. An offered agent has a dashed line and an assigned agent a solid line when visible in the map area.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>25. B · Cook and pack</strong></label><p>Orders → matching order → Preparing. C should see PREPARING and lose Cancel order. Now choose Ready. Expect READY in C and an enabled Picked up button in D. If using a status filter, switch to All when a card moves out of view.</p></article>
+<article><label><input type="checkbox"><b>Delivery</b><strong>26. D · Collect and deliver</strong></label><p>Active deliveries → Picked up. Verify PICKED_UP in C. Then choose Delivered. The task disappears, the agent is free again and the delivery line clears. C sees DELIVERED. The simulation uses status changes, so no physical driving is required.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>27. C · Leave one review</strong></label><p>My orders → locate the delivered order → Rate this restaurant → select five stars → enter “Arrived warm” → Submit rating. Expect Your rating instead of a second form. View order returns to tracking. Confirm Cart is empty.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>28. B · Verify the result</strong></label><p>Reviews → check the comment, stars, date and review count. With one real five-star review and no demo ratings the average is 5.00. In C reopen the restaurant and check Latest reviews. In A filter Orders by DELIVERED and confirm the same order.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part5"><small>05 &nbsp; Practice orders</small><h2>Test each alternative ending</h2><p>Use a fresh order for each row. Repeat Search → Demo Kitchen → Add to cart → View cart → Place order. Match the short number before every action. Finish or cancel one case before starting the next. Defaults below assume unchanged server settings.</p>
+<article><label><input type="checkbox"><b>Customer</b><strong>29. Cancel before acceptance</strong></label><p>C → Cancel order while PLACED. Expect CANCELLED in My orders and the kitchen. No courier task or rating should appear.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>30. Reject an order</strong></label><p>B → Orders → Reject → confirm. C sees REJECTED. The order ends without a courier or a review.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>31. Let the kitchen deadline expire</strong></label><p>Leave PLACED untouched beyond five minutes. Allow another sweep interval of about 30 seconds. Expect automatic cancellation. Check the reason in tracking.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>32. Cancel during an offer</strong></label><p>B accepts. While D sees a countdown, C chooses Cancel order before B starts preparing. The offer disappears and that agent becomes FREE. Check A → Map for the cancellation.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>33. Cancel after courier acceptance</strong></label><p>B accepts, then D accepts. Keep kitchen status ACCEPTED. C cancels. Expect the active task to disappear and the assigned agent to be released.</p></article>
+<article><label><input type="checkbox"><b>Delivery</b><strong>34. Decline twice, time out once, then accept</strong></label><p>Have at least four FREE agents nearby. B accepts. D declines the first two offers, lets the third countdown reach zero, then accepts the fourth. Compare agent codes and the same order number. A checks Live assignments for two declines, one timeout and acceptance. Finish Preparing → Ready → Picked up → Delivered. No agent should be offered twice in the same round.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>35. Create a no-agent case on the practice database only</strong></label><p>Start with no other active orders. C places an order, waits for tracking to load, then goes to My orders. Keep customer maps closed. A → Agents → Clear free agents → confirm. This clears FREE agents in every area. B accepts now. Wait through the retry rounds, roughly 20 seconds apart. Reopen A → Orders until the order shows NO_AGENT. Loading a customer map or placing another order can create agents again.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>36. Recover the same order</strong></label><p>A → Agents → select the practice restaurant area, set Agents to 5 → Spawn agents. Go to Orders → find the same NO_AGENT order → Reassign. D accepts, B prepares and marks ready, D picks up and delivers. If Reassign is missing, check the assignment and order status. It appears only for NO_AGENT with ACCEPTED, PREPARING or READY.</p></article>
+<article><label><input type="checkbox"><b>All</b><strong>37. Test two orders together</strong></label><p>With several free agents, place two orders and let B accept both. D should see distinct offers for different codes. Accept both. Mark only one READY and deliver it. The other should still be waiting. Finish it separately. Compare short numbers throughout.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part6"><small>06 &nbsp; Feature checks</small><h2>Explore the remaining screens</h2><p>Run admin cleanup actions only in your private practice database. Reopen a list after changing data elsewhere. Live tracking and map updates should work without manual refresh.</p>
+<article><label><input type="checkbox"><b>Owner</b><strong>38. Close and reopen</strong></label><p>Keep C on Home. B → Profile → Close restaurant. R should disappear and new orders should be unavailable. B → Open restaurant. Confirm R returns. Reopen Search for current results.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>39. Suspend and restore</strong></label><p>With no active orders, A → Restaurants → filter by name → Apply filters → Suspend. Verify SUSPENDED and disappearance from C. Change filter to SUSPENDED → Unsuspend. A complete shop returns to ACTIVE with its prior open setting. An incomplete shop returns to APPROVED. Reopen Profile to check.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>40. Check availability at checkout</strong></label><p>C adds Practice Bowl. B → Menu → click Available to mark it Unavailable. C tries Place order from the existing cart. Expect an error with the cart retained. Reopen the menu as C to verify the dish is hidden. B restores availability. C removes the old line with −.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>41. Check prices and limits</strong></label><p>Add one ₹120 bowl. B edits the price to ₹125 before C submits. The saved order total should be ₹125. Cancel it before acceptance. Restore ₹120 and check that historical totals stay unchanged. In a new cart try exceeding 20 units per dish or 30 units overall. Expect a limit message. Reduce quantities to zero to empty the cart.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>42. Seed and remove demo reviews</strong></label><p>Note the original count in B → Reviews. A → Demo → Seed demo reviews. Reopen Reviews and check the increased count. A → Clear demo reviews → confirm. Verify real customer ratings remain and the count and average return to their previous values. This affects every restaurant.</p></article>
+<article><label><input type="checkbox"><b>Admin</b><strong>43. Reject a second claim</strong></label><p>Use a fresh signed-out tab and claim Demo [Cafe] with a new owner email. A → Claims → Reject → confirm. In Restaurants check it is UNCLAIMED again. Search and submission share five public claim requests per IP per hour. Wait for the next window if needed.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>44. Activate the second shop</strong></label><p>Repeat the claim and approval flow for Demo [Cafe] using a second owner tab and unused email. Set cuisine cafe, price for two 180 and time 15 minutes. Add an available dish and go live. Check that each owner sees their own menu, orders and reviews.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>45. Compare search results</strong></label><p>Reset filters. Try name, cuisine checkboxes, Other cuisines, Min rating, Max price for two and Max minutes individually. With the suggested values, a ₹200 maximum or 20-minute maximum should retain the cafe and exclude the kitchen. Try Distance, Rating, Delivery time and Price sorting. Try a nonexistent name then Reset filters. Use previous and next when more than one page exists.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>46. Try a mixed cart</strong></label><p>Add a Kitchen item, then add a Cafe item. Cancel the replacement prompt and check the first cart remains. Repeat and accept replacement. Only Cafe items should remain. Check Home → Recommended near you → Browse all. Recommendations can differ from a simple star ranking.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>47. Check saved location and privacy</strong></label><p>After completing all orders, choose Home → Remove saved address. Cancel the confirmation once, then confirm it. Revisit Home in this tab. Automatic saving should remain paused. With an item in Cart, check Set a delivery address. Old orders keep their original delivery details. Choose Use demo location to resume.</p></article>
+<article><label><input type="checkbox"><b>All</b><strong>48. Check reconnect, layout and session boundaries</strong></label><p>Reload C tracking and D console during a practice order, then finish it. The current task should return once, with its original deadline. Resize each role to phone width and use Tab and Enter to navigate forms. Sign out one tab. Other tabs should keep their own sessions. Sign back in and verify history remains.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part7"><small>07 &nbsp; Live location</small><h2>Explore another neighborhood</h2><p>Keep using the private practice database.</p>
+<article><label><input type="checkbox"><b>Customer</b><strong>49. Discover another area</strong></label><p>C → Home → Remove saved address → Search a place → select a public landmark. Wait for Area checked. In A filter Restaurants by UNCLAIMED to see new listings. Selecting the same area again should not duplicate them.</p></article>
+<article><label><input type="checkbox"><b>Owner</b><strong>50. Make a real-area restaurant visible</strong></label><p>Repeat claim → approval → password change → profile → available menu → Go Live. Imports alone do not make a restaurant orderable. Choose a restaurant close to your intended delivery point.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>51. Allow GPS and verify movement</strong></label><p>Enable location permission for localhost and choose Try again or Update my location. Check the address and nearby pins. Under 100 m of movement the saved center normally stays put. For a larger movement expect a new center. Search uses a 1,500 m radius while checkout requires the restaurant inside the 2 km square around your address.</p></article>
+<article><label><input type="checkbox"><b>Customer</b><strong>52. Try a manual location</strong></label><p>When location is unavailable or paused, use Search a place → enter a public landmark → Search places → choose a result. Expect up to five choices. Search near the live restaurant and repeat the delivery. A distant place should change nearby results. Do not put private locations in screenshots. Place lookup uses Nominatim and map tiles come from OpenStreetMap.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+<section id="part8"><small>08 &nbsp; Help + tests</small><h2>Troubleshoot and verify</h2><p>If something fails, record the role, order short number, last action, expected outcome and actual message. Omit addresses, coordinates, credentials and tokens.</p>
+<article><label><input type="checkbox"><b>Help</b><strong>53. Login opens but actions fail</strong></label><p>Check the health URL, terminal A, MongoDB access and the server settings. Only the frontend runs on 5173. If a seeded password is missing, ordinary seeding preserves existing accounts. On a disposable database only, npm run seed -- --reset-passwords replaces both admin and delivery passwords. It cannot recover a lost owner password. For a lost owner setup use a new practice shop and email.</p></article>
+<article><label><input type="checkbox"><b>Help</b><strong>54. Empty results or silent console</strong></label><p>Check shop ACTIVE, open, available dish, correct delivery area and search filters. Check D has a delivery login and B accepted the right order. Look in Active deliveries if already accepted. Check A → Orders for NO_AGENT. A countdown expiring means the offer may already belong to a different code. For too many requests, wait for the rate window.</p></article>
+<article><label><input type="checkbox"><b>Tests</b><strong>55. Run automated checks</strong></label><p>These commands run regression tests, including cases hard to reproduce by hand such as simultaneous acceptance and restart recovery. Both packages must be installed. Tests require a cached MongoDB binary or MONGOMS_SYSTEM_BINARY pointing to mongod. External data calls are mocked. A separate import check skips if fixtures/overpass-sample.json is missing.</p><pre>Set-Location "$HOME\Desktop\Project\server"
+npm run lint
+npm test
+npm run explain
+Set-Location ..\client
+npm run lint
+npm test
+npm run build</pre></article>
+<article><label><input type="checkbox"><b>Tests</b><strong>56. Run the optional automated browser journey</strong></label><p>Stop the normal Vite process with Ctrl+C first to free 5173. Run the commands below, then open http://localhost:5173/tests/browser.html in a fresh tab. Check the result there. This run uses a disposable database, simulated location denial and blank tiles. Restart the regular client afterward.</p><pre>Set-Location "$HOME\Desktop\Project\client"
+node tests/browserServer.js</pre></article>
+<article><label><input type="checkbox"><b>Tests</b><strong>57. Explore individual API requests</strong></label><p>Optional for students testing the backend. Import docs/postman_collection.json into a private local Postman workspace. Use the health request first. Follow README.md for local variables and API_AND_SOCKET_CONTRACT.md for expected responses. Send only the chosen action against practice data. Avoid running the entire collection because some actions undo others.</p></article>
+<article><label><input type="checkbox"><b>All</b><strong>58. Finish and restart later</strong></label><p>Sign out all four tabs. Stop your own dev processes with Ctrl+C in each terminal. Data remains in MongoDB. Next time start MongoDB, run npm run dev in server and client separately, and sign in again. Skip installation, seeding, claiming and importing for existing accounts.</p></article>
+<a href="#top">Back to contents ↑</a></section>
+</main><script>
+// Store only completed steps in this browser. The guide also works without storage.
+const boxes = [...document.querySelectorAll('input')];
+const key = 'food-delivery-practice-v2';
+const bar = document.querySelector('progress');
+bar.max = boxes.length;
+// Restore checked boxes if this browser allows storage for local files.
+function restore(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    for (const [index,box] of boxes.entries()) box.checked = saved[index] === true;
+  } catch { /* Private browsing may disable local storage. */ }
+}
+// Count the completed steps and remember them for the next visit.
+function update(){
+  const flags = [];
+  let done = 0;
+  for (const box of boxes) {
+    flags.push(box.checked);
+    if (box.checked) done++;
+  }
+  bar.value = done;
+  let status = done + ' / ' + boxes.length + ' checked';
+  try { localStorage.setItem(key, JSON.stringify(flags)); }
+  catch { status += ' · this session only'; }
+  document.querySelector('output').textContent = status;
+}
+// Clear only this guide after confirmation. The database is never changed.
+function resetChecks(){
+  if(!confirm('Clear the guide checkmarks? App data will stay unchanged.')) return;
+  for (const box of boxes) box.checked = false;
+  update();
+}
+// Open the browser print dialog to print or save a PDF.
+function printGuide(){ window.print(); }
+document.querySelector('#reset').onclick = resetChecks;
+document.querySelector('#print').onclick = printGuide;
+document.addEventListener('change',update);
+restore();
+update();
+</script></html>

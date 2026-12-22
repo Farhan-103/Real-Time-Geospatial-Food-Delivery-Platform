@@ -1,0 +1,26 @@
+{
+  "elements": [
+    {
+      "type": "node",
+      "id": 101,
+      "lat": 0,
+      "lon": 0,
+      "tags": { "name": "  Demo [Cafe] ", "cuisine": " Italian ; pizza" }
+    },
+    {
+      "type": "way",
+      "id": 101,
+      "center": { "lat": 0.001, "lon": 0.001 },
+      "tags": { "name": "Demo Kitchen" }
+    },
+    { "type": "node", "id": 101, "lat": 0, "lon": 0, "tags": { "name": "Duplicate" } },
+    { "type": "node", "id": 102, "lat": 0, "lon": 0, "tags": {} },
+    {
+      "type": "way",
+      "id": 103,
+      "center": { "lat": 1, "lon": 1 },
+      "tags": { "name": "Outside" }
+    },
+    { "type": "way", "id": 104, "tags": { "name": "Missing center" } }
+  ]
+}

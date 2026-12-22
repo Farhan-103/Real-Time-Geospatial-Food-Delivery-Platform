@@ -1,3 +1,9 @@
+# Keep local settings, credentials and generated output out of the repository.
 node_modules/
 .env
 .env.*
+!.env.example
+.seed-credentials*
+dist/
+coverage/
+*.log

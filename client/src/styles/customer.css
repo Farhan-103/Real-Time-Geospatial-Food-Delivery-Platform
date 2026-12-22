@@ -1,0 +1,350 @@
+/* Customer layouts share the account palette and adapt the map to small screens. */
+.workspace:has(.panel),
+.workspace:has(h1) {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 38px 0 72px;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.workspace h2 {
+  font-size: 1.32rem;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.workspace p {
+  line-height: 1.55;
+}
+.workspace .row,
+.filters,
+.choices,
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 26px);
+  background: white;
+  box-shadow: 0 6px 24px #42211606;
+}
+.location {
+  background: linear-gradient(105deg, #fff5ec, #fffaf4);
+  border-color: #f5ddc8;
+  gap: 9px;
+}
+.workspace button {
+  border-radius: 11px;
+  color: #ab3216;
+  font-weight: 650;
+  background: #fff0e9;
+  padding: 11px 16px;
+  transition: background 0.15s;
+}
+.workspace button:hover {
+  background: #ffe1d2;
+}
+.workspace button.action {
+  color: white;
+  background: var(--accent);
+  padding: 13px 22px;
+}
+.workspace button.action:hover {
+  background: #bb341b;
+}
+.workspace button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+.workspace [role='alert'] {
+  color: #9a311f;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.activity,
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  max-height: 460px;
+  overflow: auto;
+}
+.activity li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.activity time {
+  color: var(--muted);
+  margin-right: 12px;
+  font-size: 0.82rem;
+}
+.steps li {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+.steps li:before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.steps .done {
+  color: #186a44;
+  font-weight: 600;
+}
+.steps .done:before {
+  background: #218451;
+}
+.steps [aria-current] {
+  background: #ebfaf2;
+  border-radius: 10px;
+}
+.cards,
+.strip {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+}
+.strip {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(324px, 92%);
+  overflow: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+}
+.food {
+  display: grid;
+  gap: 12px;
+  color: inherit;
+  scroll-snap-align: start;
+  border-top: 4px solid #ef7046;
+}
+.food:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.food strong {
+  font-size: 1.15rem;
+}
+.food p,
+.food small {
+  font-weight: 500;
+}
+.score {
+  color: #146440;
+  background: #e5f7eb;
+  font-size: 0.86rem;
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+.dish {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.workspace .stars button {
+  color: #a86100;
+  background: none;
+  font-size: 1.8rem;
+  padding: 4px;
+}
+.filters,
+.choices {
+  justify-content: flex-start;
+  align-items: end;
+}
+.filters label {
+  flex: 1 1 160px;
+}
+.workspace label {
+  display: grid;
+  gap: 8px;
+}
+.workspace input,
+.workspace select,
+.workspace textarea {
+  width: 100%;
+  border: 1px solid #cdcad2;
+  border-radius: 10px;
+  padding: 11px;
+  background: white;
+  height: auto;
+  font:
+    400 1rem 'Segoe UI',
+    sans-serif;
+  color: inherit;
+}
+.workspace input:focus {
+  outline: 2px solid var(--accent) !important;
+}
+.workspace fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.workspace legend {
+  font-weight: 650;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.choices label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+}
+.choices input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+/* Keep the map in its own stacking context below toast notifications. */
+.map-frame {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 640px;
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+}
+.tracking {
+  max-width: 440px;
+}
+.map-frame .leaflet-container {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #f2f0ea;
+}
+.legend {
+  position: relative;
+  z-index: 500;
+  margin: -84px auto 28px;
+  justify-content: center;
+  width: fit-content;
+  max-width: 96%;
+  padding: 10px;
+  background: #fffffff5;
+  box-shadow: 0 2px 12px #2222;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.legend span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  color: white;
+  font:
+    bold 13px 'Segoe UI',
+    sans-serif;
+  border-radius: 50%;
+  border: 2px solid white;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 2px 7px #241b3250;
+}
+.legend .dot {
+  width: 23px;
+  height: 23px;
+  font-size: 10px;
+}
+.dot.user {
+  background: var(--user);
+}
+.dot.restaurant {
+  background: var(--restaurant);
+}
+.dot.busy {
+  background: var(--busy);
+}
+.dot.free,
+.dot.offered {
+  background: var(--free);
+}
+.dot.offered {
+  --glow: var(--amber);
+  outline: 2px solid var(--amber);
+}
+.pulse,
+.dot.offered {
+  animation: ripple var(--pulse) infinite;
+}
+.pulse.user {
+  --glow: var(--user);
+}
+.pulse.restaurant {
+  --glow: var(--restaurant);
+}
+/* Native title tooltips need pointer hover. There are no click actions. */
+.leaflet-container .badge-marker[title] {
+  pointer-events: auto;
+  cursor: default;
+}
+@keyframes ripple {
+  from {
+    box-shadow: 0 0 0 1px var(--glow);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+@media (max-width: 800px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace:has(h1) {
+    padding-top: 24px;
+  }
+  .activity {
+    max-height: 260px;
+  }
+}
+@container (max-width: 530px) {
+  .legend {
+    margin: 8px auto 0;
+    box-shadow: none;
+  }
+}
+.tracking .legend {
+  margin: 8px auto 0;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .dot.offered {
+    animation: none;
+  }
+}

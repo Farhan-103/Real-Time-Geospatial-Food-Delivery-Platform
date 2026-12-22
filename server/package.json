@@ -1,0 +1,43 @@
+{
+  "name": "food-delivery-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run --no-file-parallelism",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "gen:secret": "node scripts/genSecret.js",
+    "seed": "node scripts/seed.js",
+    "sync:indexes": "node scripts/syncIndexes.js",
+    "explain": "node scripts/explain.js"
+  },
+  "dependencies": {
+    "express": "^5",
+    "mongoose": "^8",
+    "socket.io": "^4",
+    "jsonwebtoken": "^9",
+    "bcryptjs": "^3",
+    "joi": "^18",
+    "helmet": "^8",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^8",
+    "dotenv": "^17",
+    "morgan": "^1"
+  },
+  "devDependencies": {
+    "nodemon": "^3",
+    "supertest": "^7",
+    "mongodb-memory-server": "^10",
+    "socket.io-client": "^4",
+    "eslint": "^9",
+    "prettier": "^3",
+    "vitest": "^4",
+    "@eslint/js": "^9",
+    "globals": "^16"
+  }
+}

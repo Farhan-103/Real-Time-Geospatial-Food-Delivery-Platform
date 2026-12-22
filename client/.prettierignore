@@ -1,0 +1,5 @@
+# Skip generated assets and npm lock data.
+dist
+node_modules
+coverage
+package-lock.json
